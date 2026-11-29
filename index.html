@@ -263,6 +263,17 @@ html.lite .rv.in{animation-name:rvl}
 html.lite .amb i,html.lite .ia i{animation:none}
 html.lite #fxc,html.lite .ia::after,html.lite .amb::after{display:none}
 html.lite .orb::after{display:none}
+/* ===== spear mace modules ===== */
+.smf{max-width:1180px;margin:40px auto 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.smf .btn{cursor:pointer}.smf .btn.a{background:#fff;color:#000;border-color:#fff}
+.smg{max-width:1180px;margin:48px auto 0}
+.sgh{font-weight:600;font-size:1.5rem;letter-spacing:-.03em;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sgh em{font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--mut);border:1px solid var(--ln);border-radius:99px;padding:4px 11px}
+.smg>p{color:var(--mut);font-size:15px;margin-bottom:18px}
+.smc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.sp{aspect-ratio:16/9;margin-bottom:20px;border-radius:16px;overflow:hidden;background:#09090c;border:1px solid var(--ln);display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:var(--mut);font-size:13px}
+.sp.v{display:block}.sp video,.sp img{width:100%;height:100%;object-fit:cover;display:block}
+.sp .ico{width:44px;height:44px;border-radius:14px;margin:0}.sp .ico svg{width:20px;height:20px}
 </style></head><body>
 <div id="gate"><div class="gb gl" id="gb"><h2>Enter <span class="ir">password</span></h2><p>This site is protected.</p><input id="gp" type="password" placeholder="Password" autocomplete="off" autocapitalize="off"><button class="btn p" id="gx">Unlock</button><div class="er" id="ge"></div></div></div>
 
@@ -294,7 +305,7 @@ html.lite .orb::after{display:none}
 <div class="amb"><i style="left:-18vmax;top:-22vmax;--k:var(--a1)"></i><i style="right:-24vmax;top:4vh;--k:var(--a2);animation-delay:-9s"></i><i style="left:18vw;bottom:-38vmax;--k:var(--a3);animation-delay:-17s"></i></div>
 <div id="pg"></div>
 <nav class="gl"><a class="logo" href="#top"><i>Z</i>Zown</a>
-<div class="lk" id="lk"><span class="ind"></span><a href="#nethpot">Nethpot</a><a href="#showcase">Showcase</a><a href="#gui">Preview</a><a href="#configs">Configs</a><a href="#modules">Modules</a><a href="#studio">Studio</a></div>
+<div class="lk" id="lk"><span class="ind"></span><a href="#nethpot">Nethpot</a><a href="#spearmace">Spear Mace</a><a href="#showcase">Showcase</a><a href="#gui">Preview</a><a href="#configs">Configs</a><a href="#modules">Modules</a><a href="#studio">Studio</a></div>
 <a class="btn p sm mag" href="#get">Download</a></nav>
 <div class="dock gl"><span>Theme</span><div id="dk" style="display:flex;gap:6px"></div></div>
 <main>
@@ -311,6 +322,10 @@ html.lite .orb::after{display:none}
 <p class="sub rv">Triggers, potions, refillers, totems and movement, tuned for Nethpot fights. Here is exactly what each module does.</p>
 <div class="grid" id="np"></div>
 <div class="more rv" id="mo"><span style="border:0;background:none">Also in Nethpot</span></div></section>
+<section id="spearmace"><span class="eb rv">1.21.11 · New</span><h2 class="rv">Spear &amp; Mace <span class="ir">modules.</span></h2>
+<p class="sub rv">Every Spear, Mace, Wind Charge, Pearl and Elytra module in the 1.21.11 build, each with its own preview.</p>
+<div class="smf rv" id="smf"></div><div id="smb"></div>
+<div class="cta rv" style="margin-top:48px"><a class="btn p mag" href="#editions">Get the 1.21.11 build</a></div></section>
 <section id="showcase"><span class="eb rv">Showcase</span><h2 class="rv">See it <span class="ir">in action.</span></h2>
 <p class="sub rv">Watch Zownium Newgen in a real fight.</p>
 <div class="vid gl rv" id="vid"></div><div class="more rv" id="vl"></div></section>
@@ -575,4 +590,53 @@ Q.oninput=draw;$('#cfr').onclick=()=>load(true);load()})();
 
 /* auto lite mode: if the device is slow, drop the heaviest paint costs but keep every animation */
 {let f=0,t0=performance.now(),bad=0,tot=0;(function m(t){tot++;f++;if(f>=60){const ms=(t-t0)/f;f=0;t0=t;if(ms>28){if(++bad>=2)document.documentElement.classList.add('lite')}else bad=0}if(tot<1500&&!document.documentElement.classList.contains('lite'))requestAnimationFrame(m)})(t0)}
+</script>
+<script>
+/* ===== Spear Mace section: every module below was read from the 1.21.11 jar ===== */
+(async()=>{
+Object.assign(IC,{mace:'<circle cx="16" cy="8" r="4.5"/><path d="M13 11 4 20M3 17l4 4"/>',pearl:'<circle cx="12" cy="12" r="8"/><path d="M8.5 10a4 4 0 0 1 3-2.5"/>',wing:'<path d="M3 6c5 0 9 3 9 8 0-5 4-8 9-8-1 7-4 12-9 14-5-2-8-7-9-14z"/>',hud:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'});
+const SMG=[['mace','Mace','Auto aim, swap and slam tools for every mace fight.','mace'],['spear','Spear','Lunge and stab macros for the new spear.','spear'],['wind','Wind Charge','Launch yourself and set up the smash.','wave'],['pearl','Pearl','Throw, catch and cancel falls with ender pearls.','pearl'],['elytra','Elytra','Glide, bounce and swap in the air.','wing']];
+const M=[
+['mace','Auto Mace','Advanced automatic mace attack with weapon swap, stun slam and aim. Tracks your target while you fall and attacks at the right moment.','Aim Mode,Aim Range,Aim Speed,Aim At,Target Priority,Attack Range,Min Fall Distance,Respect Cooldown,Stun Slam,Switch Back'],
+['mace','Auto Mace V2','Density or Breach auto mace with wind charge launch and stun slam, so one module handles the whole combo.','Density / Breach,Wind Charge Launch,Launch Range,Attack Range,Density Height,Breach Min Fall,Stun Slam (Axe),Silent Aim,Switch Back'],
+['mace','EV Auto Mace','Advanced automatic mace attack with weapon swap, stun slam and elytra handling. Legit, Silent or Camera aim with jitter and random reach.','Aim Mode,Aim At,Jitter Factor,Reach,Max Range Stun Slam,Density,Breach,Stun Slam,Unequip Elytra,Re-Equip Elytra,Target Players,Target Mobs,Stay On Mace'],
+['mace','Mace Swap V2','Swaps to the best mace for the hit, then back. Picks Density or Breach and can react to enemy health.','Weapon Only,Not On Axe,Only On Ground,No Density,No Breach,Density Height,Smart Health,Enemy Health,Swap Back'],
+['mace','Mace Auto Equip','Selects your mace while falling and switches back after landing. Can stay off until a player is close.','Min Fall Distance,Only Near Players,Player Range,Switch Back,Switch Back Ticks'],
+['mace','Breach Swap','Automatically swaps to a Breach Mace when you attack an entity with a sword.','Delay,Switch Back,Only Breach,Only Sword'],
+['mace','EV Breach Swap','Automatically swaps to a Breach Mace when you attack with a sword, then returns to your previous weapon after a delay.','Delay,Switch Back,Only Breach,Only Sword'],
+['mace','Stun Slam V2','Axe breaks the shield, mace slams right after. Randomised switch and attack ticks keep it smooth.','Range,Min Fall Distance,Switch Ticks,Attack Ticks,Silent Aim,Switch Back'],
+['spear','Lunge Swap','Uses attribute swap to skip or reduce lunge reload time and lunge rapidly. Run it on a key or on left click.','Mode,Activate Key,Repeat While Held,Switch Delay,Switch to Windcharge,Spear Priority,Check Hunger,Success %'],
+['spear','EV Lunge Swap','The advanced lunge swap: dual range delays, repeat cycles, hunger check, mining guard and a fallback slot when no wind charge is found.','Mode,Activate Key,Repeat While Held,Repeat Delay,Avoid While Mining,Success Rate,Jitter Factor,Fallback Slot,Only Wind Charge Trigger'],
+['spear','Spear Poke','One key: swap to spear, stab when charged, swap back. Can finish on your mace.','Activate Key,Charge Timeout Ticks,Switch Back Ticks,Finish On Mace'],
+['spear','Spear Mace HUD','Shows mace smash bonus damage and live spear range, with IN RANGE, TOO CLOSE and TOO FAR states.','Mace Fall Bonus,Spear Range,Spear Min Reach,Spear Max Reach,Y Offset'],
+['wind','Wind Charge Jump','Automatically jumps when you use a wind charge looking down, or triggers a one-key super jump.','Trigger Mode,Aim Mode,Activate Key,Min Pitch,Ground Distance,Ignore Containers,Auto Switch,Swap Back,Aim Speed'],
+['wind','EV Wind Charge Jump','The EV version of the wind charge super jump with smooth camera aim and container protection.','Trigger Mode,Aim Mode,Activate Key,Min Pitch,Ground Distance,Ignore Containers,Auto Switch,Swap Back,Aim Speed'],
+['wind','Wind Charge Key','Automatically throws wind charges on a hotkey, with optional auto jump.','Switch Delay,Throw Delay,Silent,Auto Jump,Jump Delay'],
+['pearl','Auto Pearl Catch','Pearl up and wind charge at your own pearl, with an optional mace swap-hit. Set an Activate Key.','Activate Key,Mode,Throw Delay,Max Wait,Wind Aim,Pearl Lead,Pearl Pitch,Restore Aim,Chase Range,Min Fall,Chat Messages'],
+['pearl','EV Auto Pearl Catch','Catches your ender pearl mid-air with an aimed wind charge in any direction you look.','Activate Key,Aim Mode,Camera Speed,Timeout Ticks,Swap to Mace,Switch to Previous Slot'],
+['pearl','Pearl Catch V2','Pearl and wind charge catch with three modes: Instant, Horizontal and Auto.','Activate Key,Mode,Pearl Pitch,Throw Delay,Max Catch Ticks,Restore Aim,Swap Back'],
+['pearl','Fall Cancel Pearl','Auto-pearls straight down when a big fall would hurt you.','Min Fall Distance,Trigger Height,Cooldown'],
+['pearl','EV Key Pearl','Switches to an ender pearl and throws it when you press a bind, then switches back.','Activate Key,Delay,Switch Back,Switch Delay'],
+['pearl','Pearl Key','Automatically throws ender pearls when the hotkey is pressed.','Switch Delay,Throw Delay,Silent'],
+['elytra','EV Elytra Bounce','Bounces high with a wind charge when you touch the ground while gliding, then re-launches into flight.','Aim Mode,Trigger Distance,Pre-Aim Ticks,Min Speed,Auto Deploy Elytra,Look Up,Look Up Pitch,Look Up Duration,Auto Switch,Swap Back'],
+['elytra','Elytra HotSwap','Quickly swap to elytra and equip it, or swap back to your chestplate.','Hotswap Key,Swap Delay,Auto Switch Back,Silent Swap,Toggle Mode']];
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const chips=s=>{const a=s.split(',');return a.slice(0,7).map(c=>`<span>${c}</span>`).join('')+(a.length>7?`<span>+${a.length-7} more</span>`:'')};
+const F=$('#smf'),B=$('#smb');
+B.innerHTML=SMG.map(([k,t,d,ic],gi)=>{const L=M.filter(m=>m[0]===k);return `<div class="smg" data-g="${k}"><h3 class="sgh">${t} <em>${L.length}</em></h3><p>${d}</p><div class="smc">${L.map((m,i)=>`<article class="c rv" style="--c:${V(gi+i)};--i:${i%3}"><div class="sp" data-s="${slug(m[1])}"><div class="ico">${sv(ic)}</div><span>Preview coming soon</span></div><span class="t"><b></b>${t}</span><h3>${m[1]}</h3><p>${m[2]}</p><div class="ch">${chips(m[3])}</div></article>`).join('')}</div></div>`}).join('');
+$$('.rv',B).forEach(e=>io.observe(e));
+F.innerHTML=[['all','All']].concat(SMG.map(g=>[g[0],g[1]])).map(([k,t])=>`<button class="btn sm${k==='all'?' a':''}" data-k="${k}" type="button">${t}</button>`).join('');
+F.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',F).forEach(x=>x.classList.toggle('a',x===b));$$('.smg',B).forEach(g=>g.hidden=b.dataset.k!=='all'&&g.dataset.g!==b.dataset.k)};
+/* previews: drop a video or gif named after the module into videos/modules (example: lunge-swap.mp4) and it shows up here by itself */
+const R=CFG.VIDEO_REPO,D=(CFG.VIDEO_DIR||'videos').replace(/^\/+|\/+$/g,'')+'/modules';let c=null;
+try{try{c=JSON.parse(sessionStorage.getItem('zsm'))}catch(e){}
+if(!c||Date.now()-c.t>3e5){const r=await fetch(`https://api.github.com/repos/${R}/contents/${D}`);const f=r.ok?await r.json():[];c={t:Date.now(),f:(Array.isArray(f)?f:[]).filter(x=>x.type==='file'&&/\.(mp4|webm|gif|webp|png|jpe?g)$/i.test(x.name)).map(x=>({n:x.name,u:x.download_url}))};try{sessionStorage.setItem('zsm',JSON.stringify(c))}catch(e){}}}catch(e){c=null}
+if(!c)return;
+const rk=n=>/\.(mp4|webm)$/i.test(n)?0:/\.(gif|webp)$/i.test(n)?1:2,best={};
+c.f.forEach(x=>{const k=slug(x.n.replace(/\.[^.]+$/,''));if(!best[k]||rk(x.n)<rk(best[k].n))best[k]=x});
+const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.25});
+$$('.sp',B).forEach(p=>{const x=best[p.dataset.s];if(!x)return;p.classList.add('v');
+if(rk(x.n)===0){p.innerHTML='<video muted loop playsinline preload="metadata"></video>';const v=$('video',p);v.muted=true;v.src=x.u;vo.observe(v)}
+else{p.innerHTML='<img loading="lazy" alt="">';const i=$('img',p);i.alt=$('h3',p.parentNode).textContent;i.src=x.u}})
+})();
 </script></body></html>
