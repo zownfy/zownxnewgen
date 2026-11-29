@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://zown.lol">
 <meta property="og:url" content="https://zown.lol"><meta property="og:title" content="Zownium Newgen · Developed by Zown"><meta property="og:description" content="Zownium Newgen: the Nethpot client for Minecraft 1.21.1 Fabric. Developed by Zown.">
 <title>Zownium Newgen · Developed by Zown</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--a1:#8b6cff;--a2:#38d9ff;--a3:#ff7ad9;--a4:#ffc66b;--bg:#050506;--fg:#f5f5f7;--mut:#8f8f99;--ln:rgba(255,255,255,.09);--e:cubic-bezier(.16,1,.3,1);--ir:linear-gradient(100deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));color-scheme:dark}
 *{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -265,15 +265,42 @@ html.lite #fxc,html.lite .ia::after,html.lite .amb::after{display:none}
 html.lite .orb::after{display:none}
 /* ===== spear mace modules ===== */
 .smf{max-width:1180px;margin:40px auto 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.smf .btn{cursor:pointer}.smf .btn.a{background:#fff;color:#000;border-color:#fff}
-.smg{max-width:1180px;margin:48px auto 0}
-.sgh{font-weight:600;font-size:1.5rem;letter-spacing:-.03em;display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.sgh em{font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--mut);border:1px solid var(--ln);border-radius:99px;padding:4px 11px}
-.smg>p{color:var(--mut);font-size:15px;margin-bottom:18px}
-.smc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.sp{aspect-ratio:16/9;margin-bottom:20px;border-radius:16px;overflow:hidden;background:#09090c;border:1px solid var(--ln);display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:var(--mut);font-size:13px}
-.sp.v{display:block}.sp video,.sp img{width:100%;height:100%;object-fit:cover;display:block}
-.sp .ico{width:44px;height:44px;border-radius:14px;margin:0}.sp .ico svg{width:20px;height:20px}
+.smf .btn{cursor:pointer;transition:transform .5s var(--e),background .3s,color .3s,box-shadow .5s}
+.smf .btn.a{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 40px color-mix(in srgb,var(--a2) 45%,transparent)}
+.smg{max-width:1180px;margin:56px auto 0}
+.sgh{font-weight:600;font-size:1.7rem;letter-spacing:-.04em;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sgh em,.gtag,.xt,.mf{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal}
+.sgh em{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--mut);border:1px solid var(--ln);border-radius:99px;padding:4px 10px}
+.smg>p{color:var(--mut);font-size:15px;margin-bottom:22px}
+.smc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.mw{position:relative}
+.mw.ov{z-index:30}
+.mc{cursor:pointer;padding:24px;outline:0;background:linear-gradient(160deg,#181821,#0c0c11);transition:box-shadow .7s var(--e),border-color .5s}
+.mc,.mc:hover{transform:none}
+.mc:focus-visible{border-color:var(--c)}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.mc .ico{width:46px;height:46px;border-radius:15px;margin:0;transition:box-shadow .7s var(--e),transform .7s var(--e)}
+.mc .ico svg{width:22px;height:22px}
+.gtag{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#cfcfd8;padding:6px 11px;border-radius:99px;border:1px solid var(--ln);background:rgba(255,255,255,.04)}
+.gtag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.mc h3{font-weight:600;font-size:1.32rem;letter-spacing:-.035em;line-height:1.15;margin-bottom:8px;transition:text-shadow .7s var(--e)}
+.mc .sdc{color:#b6b6c0;font-size:15px;line-height:1.55;margin:0}
+.xb{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .65s var(--e),opacity .5s ease}
+.xi{min-height:0;overflow:hidden}
+.xl{display:block;height:1px;margin:20px 0 18px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.75}
+.mc .fd{color:#e0e0e7;font-size:15px;line-height:1.7;margin:0 0 20px}
+.xt{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.mc .ch{margin:0 0 4px;gap:7px}
+.mc .ch span{font:400 11.5px/1 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;padding:7px 11px;background:rgba(255,255,255,.05);color:#d6d6dd}
+.mf{display:flex;align-items:center;justify-content:space-between;margin-top:20px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);transition:color .4s}
+.mf svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--e)}
+.mw.open .xb{grid-template-rows:1fr;opacity:1}
+.mw.open .mf{color:#fff}.mw.open .mf svg{transform:rotate(180deg)}
+.mw.ov .mc{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 40px 90px -24px color-mix(in srgb,var(--c) 55%,#000),0 0 80px -16px color-mix(in srgb,var(--c) 50%,transparent)}
+.mw.ov .mc::after{opacity:1;animation:ang 3s linear infinite}
+.mw.open .mc h3{text-shadow:0 0 26px color-mix(in srgb,var(--c) 75%,transparent)}
+.mw.open .mc .ico{transform:scale(1.07);box-shadow:0 0 60px color-mix(in srgb,var(--c) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+@media(hover:hover) and (pointer:fine){.mw.ov .mc{position:absolute;left:0;right:0;top:0}}
 </style></head><body>
 <div id="gate"><div class="gb gl" id="gb"><h2>Enter <span class="ir">password</span></h2><p>This site is protected.</p><input id="gp" type="password" placeholder="Password" autocomplete="off" autocapitalize="off"><button class="btn p" id="gx">Unlock</button><div class="er" id="ge"></div></div></div>
 
@@ -323,7 +350,7 @@ html.lite .orb::after{display:none}
 <div class="grid" id="np"></div>
 <div class="more rv" id="mo"><span style="border:0;background:none">Also in Nethpot</span></div></section>
 <section id="spearmace"><span class="eb rv">1.21.11 · New</span><h2 class="rv">Spear &amp; Mace <span class="ir">modules.</span></h2>
-<p class="sub rv">Every Spear, Mace, Wind Charge, Pearl and Elytra module in the 1.21.11 build, each with its own preview.</p>
+<p class="sub rv">Every Spear, Mace, Wind Charge, Pearl and Elytra module in the 1.21.11 build. Hover or tap a module to open its full description and every setting.</p>
 <div class="smf rv" id="smf"></div><div id="smb"></div>
 <div class="cta rv" style="margin-top:48px"><a class="btn p mag" href="#editions">Get the 1.21.11 build</a></div></section>
 <section id="showcase"><span class="eb rv">Showcase</span><h2 class="rv">See it <span class="ir">in action.</span></h2>
@@ -592,51 +619,49 @@ Q.oninput=draw;$('#cfr').onclick=()=>load(true);load()})();
 {let f=0,t0=performance.now(),bad=0,tot=0;(function m(t){tot++;f++;if(f>=60){const ms=(t-t0)/f;f=0;t0=t;if(ms>28){if(++bad>=2)document.documentElement.classList.add('lite')}else bad=0}if(tot<1500&&!document.documentElement.classList.contains('lite'))requestAnimationFrame(m)})(t0)}
 </script>
 <script>
-/* ===== Spear Mace section: every module below was read from the 1.21.11 jar ===== */
-(async()=>{
-Object.assign(IC,{mace:'<circle cx="16" cy="8" r="4.5"/><path d="M13 11 4 20M3 17l4 4"/>',pearl:'<circle cx="12" cy="12" r="8"/><path d="M8.5 10a4 4 0 0 1 3-2.5"/>',wing:'<path d="M3 6c5 0 9 3 9 8 0-5 4-8 9-8-1 7-4 12-9 14-5-2-8-7-9-14z"/>',hud:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'});
+/* ===== Spear Mace section: modules read from the 1.21.11 jar. Hover or click a card to open the full description ===== */
+(()=>{
+Object.assign(IC,{mace:'<circle cx="16" cy="8" r="4.5"/><path d="M13 11 4 20M3 17l4 4"/>',pearl:'<circle cx="12" cy="12" r="8"/><path d="M8.5 10a4 4 0 0 1 3-2.5"/>',wing:'<path d="M3 6c5 0 9 3 9 8 0-5 4-8 9-8-1 7-4 12-9 14-5-2-8-7-9-14z"/>'});
 const SMG=[['mace','Mace','Auto aim, swap and slam tools for every mace fight.','mace'],['spear','Spear','Lunge and stab macros for the new spear.','spear'],['wind','Wind Charge','Launch yourself and set up the smash.','wave'],['pearl','Pearl','Throw, catch and cancel falls with ender pearls.','pearl'],['elytra','Elytra','Glide, bounce and swap in the air.','wing']];
 const M=[
-['mace','Auto Mace','Advanced automatic mace attack with weapon swap, stun slam and aim. Tracks your target while you fall and attacks at the right moment.','Aim Mode,Aim Range,Aim Speed,Aim At,Target Priority,Attack Range,Min Fall Distance,Respect Cooldown,Stun Slam,Switch Back'],
-['mace','Auto Mace V2','Density or Breach auto mace with wind charge launch and stun slam, so one module handles the whole combo.','Density / Breach,Wind Charge Launch,Launch Range,Attack Range,Density Height,Breach Min Fall,Stun Slam (Axe),Silent Aim,Switch Back'],
-['mace','EV Auto Mace','Advanced automatic mace attack with weapon swap, stun slam and elytra handling. Legit, Silent or Camera aim with jitter and random reach.','Aim Mode,Aim At,Jitter Factor,Reach,Max Range Stun Slam,Density,Breach,Stun Slam,Unequip Elytra,Re-Equip Elytra,Target Players,Target Mobs,Stay On Mace'],
-['mace','Mace Swap V2','Swaps to the best mace for the hit, then back. Picks Density or Breach and can react to enemy health.','Weapon Only,Not On Axe,Only On Ground,No Density,No Breach,Density Height,Smart Health,Enemy Health,Swap Back'],
-['mace','Mace Auto Equip','Selects your mace while falling and switches back after landing. Can stay off until a player is close.','Min Fall Distance,Only Near Players,Player Range,Switch Back,Switch Back Ticks'],
-['mace','Breach Swap','Automatically swaps to a Breach Mace when you attack an entity with a sword.','Delay,Switch Back,Only Breach,Only Sword'],
-['mace','EV Breach Swap','Automatically swaps to a Breach Mace when you attack with a sword, then returns to your previous weapon after a delay.','Delay,Switch Back,Only Breach,Only Sword'],
-['mace','Stun Slam V2','Axe breaks the shield, mace slams right after. Randomised switch and attack ticks keep it smooth.','Range,Min Fall Distance,Switch Ticks,Attack Ticks,Silent Aim,Switch Back'],
-['spear','Lunge Swap','Uses attribute swap to skip or reduce lunge reload time and lunge rapidly. Run it on a key or on left click.','Mode,Activate Key,Repeat While Held,Switch Delay,Switch to Windcharge,Spear Priority,Check Hunger,Success %'],
-['spear','EV Lunge Swap','The advanced lunge swap: dual range delays, repeat cycles, hunger check, mining guard and a fallback slot when no wind charge is found.','Mode,Activate Key,Repeat While Held,Repeat Delay,Avoid While Mining,Success Rate,Jitter Factor,Fallback Slot,Only Wind Charge Trigger'],
-['spear','Spear Poke','One key: swap to spear, stab when charged, swap back. Can finish on your mace.','Activate Key,Charge Timeout Ticks,Switch Back Ticks,Finish On Mace'],
-['spear','Spear Mace HUD','Shows mace smash bonus damage and live spear range, with IN RANGE, TOO CLOSE and TOO FAR states.','Mace Fall Bonus,Spear Range,Spear Min Reach,Spear Max Reach,Y Offset'],
-['wind','Wind Charge Jump','Automatically jumps when you use a wind charge looking down, or triggers a one-key super jump.','Trigger Mode,Aim Mode,Activate Key,Min Pitch,Ground Distance,Ignore Containers,Auto Switch,Swap Back,Aim Speed'],
-['wind','EV Wind Charge Jump','The EV version of the wind charge super jump with smooth camera aim and container protection.','Trigger Mode,Aim Mode,Activate Key,Min Pitch,Ground Distance,Ignore Containers,Auto Switch,Swap Back,Aim Speed'],
-['wind','Wind Charge Key','Automatically throws wind charges on a hotkey, with optional auto jump.','Switch Delay,Throw Delay,Silent,Auto Jump,Jump Delay'],
-['pearl','Auto Pearl Catch','Pearl up and wind charge at your own pearl, with an optional mace swap-hit. Set an Activate Key.','Activate Key,Mode,Throw Delay,Max Wait,Wind Aim,Pearl Lead,Pearl Pitch,Restore Aim,Chase Range,Min Fall,Chat Messages'],
-['pearl','EV Auto Pearl Catch','Catches your ender pearl mid-air with an aimed wind charge in any direction you look.','Activate Key,Aim Mode,Camera Speed,Timeout Ticks,Swap to Mace,Switch to Previous Slot'],
-['pearl','Pearl Catch V2','Pearl and wind charge catch with three modes: Instant, Horizontal and Auto.','Activate Key,Mode,Pearl Pitch,Throw Delay,Max Catch Ticks,Restore Aim,Swap Back'],
-['pearl','Fall Cancel Pearl','Auto-pearls straight down when a big fall would hurt you.','Min Fall Distance,Trigger Height,Cooldown'],
-['pearl','EV Key Pearl','Switches to an ender pearl and throws it when you press a bind, then switches back.','Activate Key,Delay,Switch Back,Switch Delay'],
-['pearl','Pearl Key','Automatically throws ender pearls when the hotkey is pressed.','Switch Delay,Throw Delay,Silent'],
-['elytra','EV Elytra Bounce','Bounces high with a wind charge when you touch the ground while gliding, then re-launches into flight.','Aim Mode,Trigger Distance,Pre-Aim Ticks,Min Speed,Auto Deploy Elytra,Look Up,Look Up Pitch,Look Up Duration,Auto Switch,Swap Back'],
-['elytra','Elytra HotSwap','Quickly swap to elytra and equip it, or swap back to your chestplate.','Hotswap Key,Swap Delay,Auto Switch Back,Silent Swap,Toggle Mode']];
-const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const chips=s=>{const a=s.split(',');return a.slice(0,7).map(c=>`<span>${c}</span>`).join('')+(a.length>7?`<span>+${a.length-7} more</span>`:'')};
+['mace','Auto Mace','Aims, swaps to your mace and smashes the target while you fall.','A complete automatic mace attack. While you fall it picks a target (nearest to your crosshair, nearest to you, or lowest health), aims at them in Silent Aim or Legit mode at a Fast or Soft speed, swaps to the mace and attacks once the target is inside your attack range and you are past the minimum fall distance. Stun Slam can break a shield first, Respect Cooldown waits for a full charge, and Switch Back returns your previous item after the hit.','Aim Mode,Aim Range,Aim Speed,Aim At,Target Priority,Stop at Target Vert,Stop at Target Horiz,Attack Range,Min Fall Distance,Respect Cooldown,Stun Slam,Attack Delay,Switch Back'],
+['mace','Auto Mace V2','One module for the whole combo: launch with a wind charge, then slam.','Choose Density for long drops or Breach for armor, which needs a minimum fall. With Wind Charge Launch on, it throws a wind charge to get you airborne when a target is inside your launch range, then attacks inside your attack range. Stun Slam (Axe) breaks shields first, Silent Aim rotates your head for the server without turning your camera, Respect Cooldown waits for a full charge, and Switch Back returns your item after a delay.','Mode,Wind Charge Launch,Launch Range,Attack Range,Density Height,Breach Min Fall,Stun Slam (Axe),Respect Cooldown,Silent Aim,Switch Back,Switch Back Delay'],
+['mace','EV Auto Mace','The most advanced auto mace, with smooth aim, shield breaking and elytra handling.','Aim in Legit, Silent or Camera mode (Camera is a smooth first person rotation made for recordings) with a Soft or Fast speed profile, and aim at the center, upper body, hitbox edge or random points with natural micro jitter. Reach is randomised between a min and max, and Max Range Stun Slam picks a 2.9 to 3.0 block reach against shields so the stun slam lands. It chooses Density or Breach by fall distance, can unequip your elytra 3 to 5 ticks before impact and re-equip it after landing, and can target players, hostile mobs or all mobs.','Aim Mode,Aim Range,Aim Speed,Aim At,Target Priority,Stop at Target Vert,Stop at Target Horiz,Jitter Factor,Reach,Max Range Stun Slam,Min Fall Distance,Density,Breach,Stun Slam,Unequip Elytra,Re-Equip Elytra,Target Players,Target Mobs,All Mobs,Stay On Mace'],
+['mace','Mace Swap V2','Picks the best mace for the hit, then swaps back to your weapon.','When you hit, it swaps to the best mace in your hotbar, Density for big falls or Breach for armored targets, then returns to your weapon after a delay. You can limit it to weapon hits, skip it while holding an axe, only trigger on the ground, exclude Density or Breach, and set the Density height. Smart Health and Enemy Health let it factor in how low the enemy is.','Weapon Only,Not On Axe,Only On Ground,No Density,No Breach,Density Height,Smart Health,Enemy Health,Swap Back,Swap Back Delay'],
+['mace','Mace Auto Equip','Equips your mace as you fall and puts your item back after landing.','Selects your mace once you pass the minimum fall distance so it is ready for the smash, then switches back a few ticks after you land. Only Near Players with a Player Range stops it from firing when nobody is around.','Min Fall Distance,Only Near Players,Player Range,Switch Back,Switch Back Ticks'],
+['mace','Breach Swap','Hit with a sword and it swaps to your Breach Mace for the strike.','When you attack an entity with a sword, it swaps to the Breach Mace in your hotbar and then goes back to the sword after a short delay. Only Breach limits it to maces that carry the Breach enchantment, and Only Sword limits it to attacks made with a sword.','Delay,Switch Back,Only Breach,Only Sword'],
+['mace','EV Breach Swap','The EV edition of Breach Swap with tick based delay control.','Automatically swaps to a Breach Mace when you attack an entity with a sword. Delay sets how many ticks pass before it switches back to the previous weapon, Switch Back returns to the sword after the mace hit, Only Breach requires the Breach enchantment on the mace in your hotbar, and Only Sword makes it trigger only when you attack with a sword.','Delay,Switch Back,Only Breach,Only Sword'],
+['mace','Stun Slam V2','Axe breaks the shield, then the mace slams a split second later.','Uses an axe to disable the shield of your target and swaps to the mace for the slam right after. Range and Min Fall Distance decide when it triggers. Switch and attack timings are randomised between a min and max tick value, so the combo looks natural, and Silent Aim and Switch Back are optional.','Range,Min Fall Distance,Min Switch Ticks,Max Switch Ticks,Min Attack Ticks,Max Attack Ticks,Silent Aim,Switch Back'],
+['spear','Lunge Swap','Skips the spear reload so you can lunge again almost instantly.','Uses an attribute swap to skip or reduce lunge reload time, so you can lunge rapidly. Run it in Keybind mode or On Left Click mode, hold the key to repeat, and tune the switch and switch back delays. It can switch to a wind charge, picks the spear with the highest Lunge level or the first one found, and checks your hunger so lunges do not fail when it is too low.','Mode,Activate Key,Repeat While Held,Switch Delay,Switch Delay Random,Switch to Windcharge,Switch Back Delay,Switch Back Random,Fallback to Previous,Success %,Spear Priority,Check Hunger,Min Hunger,Cancel Below Hunger,Swing Hand'],
+['spear','EV Lunge Swap','Lunge swap with human like randomness and full control.','The same attribute swap as Lunge Swap, with dual range delays for switching, switching back and repeating. Success Rate means not every attempt fires, Jitter Factor adds natural micro movement, and Key Duration simulates a real key press. Avoid While Mining and Only Wind Charge Trigger protect left click mode, and in Keybind mode a Fallback Slot is used when no wind charge is in your hotbar. Min Hunger defaults to 6, because a lunge fails below that.','Mode,Activate Key,Switch Back,Switch Back Delay,Switch Delay,Fallback to Previous,Fallback Slot,Repeat While Held,Repeat Delay,Avoid While Mining,Success Rate,Jitter Factor,Key Duration,Spear Priority,Check Hunger,Min Hunger,Cancel Below Hunger,Only Wind Charge Trigger,Swing Hand'],
+['spear','Spear Poke','One key: swap to the spear, stab when charged, swap back.','Press the Activate Key and it swaps to your spear, waits until the spear is charged (up to the Charge Timeout), stabs, then switches back after Switch Back Ticks. Finish On Mace can end the sequence on your mace instead of your previous item.','Activate Key,Charge Timeout Ticks,Switch Back Ticks,Finish On Mace'],
+['spear','Spear Mace HUD','Shows mace smash bonus damage and live spear range on screen.','A HUD with two readouts. The mace one shows the smash bonus damage for your current fall, together with the fall height in blocks. The spear one shows the distance to the target with an IN RANGE, TOO CLOSE or TOO FAR state, based on the spear min and max reach you set. It can follow the target closest to your crosshair, and Y Offset moves it on screen.','Mace Fall Bonus,Spear Range,Spear Min Reach,Spear Max Reach,Y Offset'],
+['wind','Wind Charge Jump','Launch yourself higher with a wind charge, automatically or on one key.','Auto mode jumps for you when you use a wind charge while looking down, and Key mode triggers a one key super jump. Pick Both, Auto or Key as the trigger, aim with Silent Aim or Camera, and set the minimum look down angle and the maximum distance above ground. Ignore Containers stops it from firing while you open chests, and Auto Switch with Swap Back handle the item swap for you.','Trigger Mode,Aim Mode,Activate Key,Min Pitch,Ground Distance,Ignore Containers,Auto Switch,Swap Back,Aim Speed'],
+['wind','EV Wind Charge Jump','Wind charge super jump with smooth camera aim.','The EV version of the wind charge jump. Auto mode jumps when you use a wind charge looking down, and the Activate Key triggers a one key super jump. Min Pitch sets the minimum downward look angle, Ground Distance the maximum height above ground, Aim Speed the camera rotation speed in Camera mode, and Ignore Containers keeps it from firing at chests, barrels, shulkers, hoppers, furnaces and other containers.','Trigger Mode,Aim Mode,Activate Key,Min Pitch,Ground Distance,Ignore Containers,Auto Switch,Swap Back,Aim Speed'],
+['wind','Wind Charge Key','Press a key and it throws a wind charge for you.','Automatically throws wind charges when you press the hotkey. Switch Delay and Throw Delay (in ms) control how fast it swaps and throws, Silent is an optional stealth mode, and Auto Jump with its own Jump Delay can make you jump as the charge goes off.','Switch Delay,Throw Delay,Silent,Auto Jump,Jump Delay'],
+['pearl','Auto Pearl Catch','Throws a pearl up and hits it with a wind charge, with an optional mace follow up.','Set an Activate Key and pick a mode: Pearl + Wind, Pearl only, or Pearl + Wind + Mace. It throws the pearl, aims the wind charge at your own pearl (Wind Aim chooses between Pearl Lead, Pearl Centre and Straight Up), restores your aim afterwards and can chase a target inside Chase Range for the mace hit. Min Fall and Cooldown Ticks keep it from firing at the wrong time, and Chat Messages tell you when the pearl, wind charge or mace is missing from your hotbar.','Activate Key,Mode,Throw Delay,Max Wait,Wind Aim,Aim Lead,Pearl Pitch,Restore Aim,Switch Back,Cooldown Ticks,Chase Range,Chase Ticks,Min Fall,Chat Messages'],
+['pearl','EV Auto Pearl Catch','Catches your pearl mid air with an aimed wind charge, in any direction you look.','Catches your ender pearl mid air with an aimed wind charge, in whatever direction you are looking. The Activate Key triggers the macro (the module keybind only toggles the module on or off), Camera Speed sets how smoothly the camera tracks the wind charge target, and Timeout Ticks resets the macro if the catch cannot be completed. Swap to Mace equips your mace right after the wind charge, ready for a smash, or Switch to Previous Slot goes back to your last slot.','Activate Key,Aim Mode,Camera Speed,Timeout Ticks,Swap to Mace,Switch to Previous Slot'],
+['pearl','Pearl Catch V2','Pearl plus wind charge catch in Instant, Horizontal or Auto mode.','Pick the catch style: Instant, Horizontal or Auto. Pearl Pitch sets the throw angle for Horizontal, Throw Delay controls the timing in Auto, and Max Catch Ticks ends the macro if the catch takes too long. Restore Aim and Swap Back put your view and your item back when it finishes.','Activate Key,Mode,Pearl Pitch,Throw Delay,Max Catch Ticks,Restore Aim,Swap Back'],
+['pearl','Fall Cancel Pearl','Throws a pearl straight down when a big fall would hurt you.','Watches your fall and, when the drop is larger than your Min Fall Distance and you are within the Trigger Height, it auto throws an ender pearl straight down to cancel the fall. A cooldown in milliseconds stops it from throwing twice.','Min Fall Distance,Trigger Height,Cooldown'],
+['pearl','EV Key Pearl','One bind: switch to an ender pearl, throw it, switch back.','Press the Activate Key and it switches to an ender pearl and throws it. Delay controls the wait before the throw, and Switch Back returns to your previous slot after the throw, with its own Switch Delay.','Activate Key,Delay,Switch Back,Switch Delay'],
+['pearl','Pearl Key','Hotkey pearl throw with adjustable swap and throw delays.','Automatically throws an ender pearl when you press your hotkey. Switch Delay and Throw Delay (in ms) set how quickly it swaps to the pearl and throws it, and Silent is an optional stealth mode.','Switch Delay,Throw Delay,Silent'],
+['elytra','EV Elytra Bounce','Bounce off the ground with a wind charge and keep gliding.','When you touch the ground while gliding, it uses a wind charge to bounce you back up and re-launch into flight. Trigger Distance and Pre-Aim Ticks decide when it starts smoothly pitching the camera down, Min Speed sets the glide speed needed, and Auto Deploy Elytra reactivates flight at the peak of the jump. Look Up then pitches you upward (Look Up Pitch and Look Up Duration, where 50 ticks is 2.5 seconds) to turn momentum into height.','Aim Mode,Trigger Distance,Pre-Aim Ticks,Min Speed,Auto Deploy Elytra,Look Up,Look Up Pitch,Look Up Duration,Auto Switch,Swap Back,Aim Speed'],
+['elytra','Elytra HotSwap','Swap between elytra and chestplate with one key.','Quickly swaps to your elytra and equips it, or swaps back to the chestplate, with a single Hotswap Key. Swap Delay (in ms) sets the speed, Auto Switch Back returns your previous item afterwards, Silent Swap does it quietly, and Toggle Mode changes how the key behaves.','Hotswap Key,Swap Delay,Auto Switch Back,Silent Swap,Toggle Mode']];
 const F=$('#smf'),B=$('#smb');
-B.innerHTML=SMG.map(([k,t,d,ic],gi)=>{const L=M.filter(m=>m[0]===k);return `<div class="smg" data-g="${k}"><h3 class="sgh">${t} <em>${L.length}</em></h3><p>${d}</p><div class="smc">${L.map((m,i)=>`<article class="c rv" style="--c:${V(gi+i)};--i:${i%3}"><div class="sp" data-s="${slug(m[1])}"><div class="ico">${sv(ic)}</div><span>Preview coming soon</span></div><span class="t"><b></b>${t}</span><h3>${m[1]}</h3><p>${m[2]}</p><div class="ch">${chips(m[3])}</div></article>`).join('')}</div></div>`}).join('');
+B.innerHTML=SMG.map(([k,t,d,ic],gi)=>{const L=M.filter(m=>m[0]===k);return `<div class="smg" data-g="${k}"><h3 class="sgh">${t} <em>${L.length}</em></h3><p>${d}</p><div class="smc">${L.map((m,i)=>{const s=m[4].split(',');return `<div class="mw rv" style="--i:${i%3}"><article class="mc c" style="--c:${V(gi+i)}" tabindex="0" role="button" aria-expanded="false"><div class="mh"><div class="ico">${sv(ic)}</div><span class="gtag">${t}</span></div><h3>${m[1]}</h3><p class="sdc">${m[2]}</p><div class="xb"><div class="xi"><i class="xl"></i><p class="fd">${m[3]}</p><div class="xt"><span>Settings</span><span>${s.length}</span></div><div class="ch">${s.map(x=>`<span>${x}</span>`).join('')}</div></div></div><div class="mf"><span>${s.length} settings</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div></article></div>`}).join('')}</div></div>`}).join('');
 $$('.rv',B).forEach(e=>io.observe(e));
+let cur=null;
+const cl=w=>{w.classList.remove('open','pin');w.firstElementChild.setAttribute('aria-expanded','false');if(cur===w)cur=null;clearTimeout(w._t);w._t=setTimeout(()=>{w.classList.remove('ov');w.style.minHeight=''},700)};
+const op=w=>{if(cur&&cur!==w)cl(cur);clearTimeout(w._t);if(!w.classList.contains('ov'))w.style.minHeight=w.firstElementChild.offsetHeight+'px';w.classList.add('ov','open');w.firstElementChild.setAttribute('aria-expanded','true');cur=w};
+$$('.mw',B).forEach(w=>{
+w.addEventListener('pointerdown',e=>{w._pt=e.pointerType});
+w.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(w._l);w._o=setTimeout(()=>op(w),60)});
+w.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;clearTimeout(w._o);w._l=setTimeout(()=>{if(w.classList.contains('open')&&!w.classList.contains('pin'))cl(w)},150)});
+w.addEventListener('click',()=>{if(w._pt==='mouse'){if(w.classList.contains('pin'))cl(w);else{op(w);w.classList.add('pin')}}else if(w.classList.contains('open'))cl(w);else op(w)});
+w.firstElementChild.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();w._pt='key';w.click()}})});
+document.addEventListener('pointerdown',e=>{if(cur&&!cur.contains(e.target))cl(cur)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)cl(cur)});
 F.innerHTML=[['all','All']].concat(SMG.map(g=>[g[0],g[1]])).map(([k,t])=>`<button class="btn sm${k==='all'?' a':''}" data-k="${k}" type="button">${t}</button>`).join('');
-F.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',F).forEach(x=>x.classList.toggle('a',x===b));$$('.smg',B).forEach(g=>g.hidden=b.dataset.k!=='all'&&g.dataset.g!==b.dataset.k)};
-/* previews: drop a video or gif named after the module into videos/modules (example: lunge-swap.mp4) and it shows up here by itself */
-const R=CFG.VIDEO_REPO,D=(CFG.VIDEO_DIR||'videos').replace(/^\/+|\/+$/g,'')+'/modules';let c=null;
-try{try{c=JSON.parse(sessionStorage.getItem('zsm'))}catch(e){}
-if(!c||Date.now()-c.t>3e5){const r=await fetch(`https://api.github.com/repos/${R}/contents/${D}`);const f=r.ok?await r.json():[];c={t:Date.now(),f:(Array.isArray(f)?f:[]).filter(x=>x.type==='file'&&/\.(mp4|webm|gif|webp|png|jpe?g)$/i.test(x.name)).map(x=>({n:x.name,u:x.download_url}))};try{sessionStorage.setItem('zsm',JSON.stringify(c))}catch(e){}}}catch(e){c=null}
-if(!c)return;
-const rk=n=>/\.(mp4|webm)$/i.test(n)?0:/\.(gif|webp)$/i.test(n)?1:2,best={};
-c.f.forEach(x=>{const k=slug(x.n.replace(/\.[^.]+$/,''));if(!best[k]||rk(x.n)<rk(best[k].n))best[k]=x});
-const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.25});
-$$('.sp',B).forEach(p=>{const x=best[p.dataset.s];if(!x)return;p.classList.add('v');
-if(rk(x.n)===0){p.innerHTML='<video muted loop playsinline preload="metadata"></video>';const v=$('video',p);v.muted=true;v.src=x.u;vo.observe(v)}
-else{p.innerHTML='<img loading="lazy" alt="">';const i=$('img',p);i.alt=$('h3',p.parentNode).textContent;i.src=x.u}})
+F.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(cur)cl(cur);$$('button',F).forEach(x=>x.classList.toggle('a',x===b));$$('.smg',B).forEach(g=>g.hidden=b.dataset.k!=='all'&&g.dataset.g!==b.dataset.k)};
 })();
 </script></body></html>
